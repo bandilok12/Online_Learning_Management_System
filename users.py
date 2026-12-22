@@ -20,3 +20,31 @@ class User:
     def get_user_type():
         """Return the common user type"""
         return "User"
+
+
+class Student(User):
+    """Represent a user who enrolls in courses"""
+    def __init__(self,student_id,name):
+        """Initialize the student and their enrolled courses"""
+        super().__init__(student_id,name)
+        self.student_id = self.user_id
+        self.enrollments = {}
+
+    @staticmethod
+    def get_user_type():
+        """Override the base method to identify a student"""
+        return "Student"
+
+
+class Instructor(User):
+    """Represent a user who manages courses"""
+    def __init__(self,instructor_id,name):
+        """Initialize the instructor and their assigned courses"""
+        super().__init__(instructor_id,name)
+        self.instructor_id = self.user_id
+        self.courses = {}
+
+    @staticmethod
+    def get_user_type():
+        """Override the base method to identify an instructor"""
+        return "Instructor"
