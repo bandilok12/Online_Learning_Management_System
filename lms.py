@@ -1,4 +1,4 @@
-from users import Student
+from users import Student,Instructor
 from validation import validate_id,validate_text,check_duplicate,get_record,LMS_Error
 
 class LearningManagementSystem:
@@ -19,6 +19,18 @@ class LearningManagementSystem:
         self.students[student_id] = student
         return student
 
+    def register_instructor(self,instructor_id,name):
+        """Register an instructor with a unique instructor ID"""
+        instructor_id = validate_id(instructor_id)
+        check_duplicate(self.instructors,instructor_id,"Instructor")
+        instructor = Instructor(instructor_id,name)
+        self.instructors[instructor_id] = instructor
+        return instructor
+
     def get_student(self,student_id):
         """Find a registered student by ID"""
         return get_record(self.students,student_id,"Student")
+
+    def get_instructor(self,instructor_id):
+        """Find a registered instructor by IDs"""
+        return get_record(self.instructors,instructor_id,"Instructor")
