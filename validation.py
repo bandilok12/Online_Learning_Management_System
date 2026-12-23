@@ -20,3 +20,15 @@ def validate_id(value):
     if not any(char.isalnum() for char in value):
         raise ValueError("ID must contain atleast one letter or number")
     return value
+
+def get_record(records,record_id,record_type):
+    """Find a record by ID or raise a readable exception"""
+    record_id = validate_id(record_id)
+    if record_id not in records:
+        raise LMS_Error(f"{record_type} {record_id} not found")
+    return records[record_id]
+
+def check_duplicate(records,record_id,record_type):
+    """Prevent the same ID from being added to a dictionary twice"""
+    if record_id in records:
+        raise LMS_Error(f"{record_type} {record_id} already exists")
