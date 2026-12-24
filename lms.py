@@ -1,4 +1,5 @@
 from users import Student,Instructor
+from course import Course
 from validation import validate_id,validate_text,check_duplicate,get_record,LMS_Error
 
 class LearningManagementSystem:
@@ -34,3 +35,17 @@ class LearningManagementSystem:
     def get_instructor(self,instructor_id):
         """Find a registered instructor by IDs"""
         return get_record(self.instructors,instructor_id,"Instructor")
+
+    def get_course(self,course_id):
+        """Find a created course by ID"""
+        return get_record(self.courses,course_id,"Course")
+
+    def create_course(self,course_id,name,instructor_id):
+        """Create a course and assign it to a registered instructor"""
+        course_id = validate_id(course_id)
+        check_duplicate(self.courses,course_id,"Course")
+        instructor = self.get_instructor(instructor_id)
+        course = Course(course_id,name,instructor)
+        instructor.assign_course(course)
+        self.courses[course_id] = course
+        return course
