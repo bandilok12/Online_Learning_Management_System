@@ -1,4 +1,4 @@
-from validation import validate_id,validate_text
+from validation import validate_id,validate_text,check_duplicate,get_record,LMS_Error
 
 class User:
     """Represent shared user details and behavior"""
@@ -48,3 +48,14 @@ class Instructor(User):
     def get_user_type():
         """Override the base method to identify an instructor"""
         return "Instructor"
+
+    def assign_course(self,course):
+        """Link an instructor to a course they own"""
+        if course.instructor is not self:
+            raise LMS_Error("Courses belongs to a different instructor")
+        check_duplicate(self.courses,course.course_id,"Course")
+        self.courses[course.course_id] = course
+
+    def get_course(self,course_id):
+        """Course owned by the instructor"""
+        return get_record(self.courses,course_id,"Instructor's course")
