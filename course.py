@@ -1,4 +1,4 @@
-from validation import validate_id,validate_text
+from validation import validate_id,validate_text,check_duplicate,get_record,LMS_Error
 
 class Course:
     """Represent a course owned by an instructor"""
@@ -11,3 +11,18 @@ class Course:
         self.modules = {}
         self.assignments = {}
         self.students = {}
+
+    def add_student(self,enrollment):
+        """Add the student's enrollment to this course roster"""
+        if enrollment.course is not self:
+            raise LMS_Error("Enrollment belongs to a different course")
+        student_id = enrollment.student.student_id
+        self.students[student_id] = enrollment
+
+    def view_roster(self):
+        """Print all students enrolled in this course"""
+        print(f'\nStudent Roster: {self.name} ({self.course_id})')
+        if not self.students:
+            print("No students enrolled")
+        for enrollment in self.students.values():
+            print(f'{enrollment.student.student_id}: {enrollment.student.name}')

@@ -49,3 +49,9 @@ class LearningManagementSystem:
         instructor.assign_course(course)
         self.courses[course_id] = course
         return course
+
+    def enroll_student(self,student_id,course_id):
+        """Enroll an existing student in an existing course"""
+        student = self.get_student(student_id)
+        course = self.get_course(course_id)
+        return student.enroll(course)

@@ -13,6 +13,11 @@ def create_course(lms):
     lms.create_course(input("Course ID: "),input("Course name: "),input("Instructor ID: "))
     print("Course created successfully")
 
+def enroll_student(lms):
+    """Enroll a registered student into a course"""
+    lms.enroll_student(input("Student ID: "),input("Course ID: "))
+    print("Course enrollment successful")
+
 def view_courses(lms):
     """Display all available courses and instructors"""
     print("\nAvailable Courses")
@@ -33,6 +38,19 @@ def view_users(lms):
         print("No instructor registered")
     for instructor in lms.instructors.values():
         print(f'{instructor.instructor_id}: {instructor.name}')
+
+def view_roster(lms):
+    """Display the roster of a course"""
+    lms.get_course(input("Course ID: ")).view_roster()
+
+def view_student_courses(lms):
+    """Display all courses enrolled by a student"""
+    student = lms.get_student(input("Student ID: "))
+    print(f'\nCourses enrolled by {student.name}')
+    if not student.enrollments:
+        print("No course enrollments")
+    for enrollment in student.enrollments.values():
+        print(f'{enrollment.course.course_id}: {enrollment.course.name}')
 
         
 def main():

@@ -1,4 +1,5 @@
 from validation import validate_id,validate_text,check_duplicate,get_record,LMS_Error
+from enrollment import Enrollment
 
 class User:
     """Represent shared user details and behavior"""
@@ -34,6 +35,13 @@ class Student(User):
     def get_user_type():
         """Override the base method to identify a student"""
         return "Student"
+
+    def enroll(self,course):
+        """Create an enrollment and update both student and course"""
+        enrollment = Enrollment(self,course)
+        course.add_student(enrollment)
+        self.enrollments[course.course_id] = enrollment
+        return enrollment
 
 
 class Instructor(User):
