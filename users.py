@@ -38,10 +38,15 @@ class Student(User):
 
     def enroll(self,course):
         """Create an enrollment and update both student and course"""
+        check_duplicate(self.enrollments,course.course_id,"Enrollment")
         enrollment = Enrollment(self,course)
         course.add_student(enrollment)
         self.enrollments[course.course_id] = enrollment
         return enrollment
+
+    def get_enrollment(self,course_id):
+        """Return the student's enrollment for a course"""
+        return get_record(self.enrollments,course_id,"Enrollment")
 
 
 class Instructor(User):

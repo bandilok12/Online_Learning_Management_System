@@ -17,6 +17,7 @@ class Course:
         if enrollment.course is not self:
             raise LMS_Error("Enrollment belongs to a different course")
         student_id = enrollment.student.student_id
+        check_duplicate(self.students,student_id,"Course student")
         self.students[student_id] = enrollment
 
     def view_roster(self):

@@ -55,3 +55,7 @@ class LearningManagementSystem:
         student = self.get_student(student_id)
         course = self.get_course(course_id)
         return student.enroll(course)
+
+    def get_enrollment(self,student_id,course_id):
+        """Find the student's enrollment in a given course"""
+        return self.get_student(student_id).get_enrollment(course_id)
