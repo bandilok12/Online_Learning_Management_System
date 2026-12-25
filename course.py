@@ -20,6 +20,16 @@ class Course:
         check_duplicate(self.students,student_id,"Course student")
         self.students[student_id] = enrollment
 
+    def add_module(self,module_id,title,content):
+        """Add Learning content using a nested dictionary"""
+        module_id = validate_id(module_id)
+        check_duplicate(self.modules,module_id,"Learning module")
+        self.modules[module_id] = {"title":validate_text(title,"Module title"),"content":validate_text(content,"Module content")}
+
+    def get_module(self,module_id):
+        """Return the specified learning module"""
+        return get_record(self.modules,module_id,"Learning module")
+
     def view_roster(self):
         """Print all students enrolled in this course"""
         print(f'\nStudent Roster: {self.name} ({self.course_id})')

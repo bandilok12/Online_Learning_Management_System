@@ -59,3 +59,7 @@ class LearningManagementSystem:
     def get_enrollment(self,student_id,course_id):
         """Find the student's enrollment in a given course"""
         return self.get_student(student_id).get_enrollment(course_id)
+
+    def get_instructor_course(self,instructor_id,course_id):
+        """Return a course only when assigned to the specified instructor"""
+        return self.get_instructor(instructor_id).get_course(course_id)

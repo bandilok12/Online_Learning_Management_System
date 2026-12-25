@@ -18,6 +18,31 @@ def enroll_student(lms):
     lms.enroll_student(input("Student ID: "),input("Course ID: "))
     print("Course enrollment successful")
 
+def owned_course(lms):
+    """Read instructor and course IDs and verify ownership"""
+    return lms.get_instructor_course(input("Instructor ID: "),input("Course ID: "))
+
+def student_enrollment(lms):
+    """Read student and course IDs and verify enrollment"""
+    return lms.get_enrollment(input("Student ID: "),input("Course ID: "))
+
+def add_module(lms):
+    """Allow the assigned instructor to add course learning content"""
+    course = owned_course(lms)
+    course.add_module(input("Module ID: "),input("Module title: "),input("Module content: "))
+    print("Learning module added successfully")
+
+def view_modules(lms):
+    """Display all module content for an enrolled student"""
+    enrollment = student_enrollment(lms)
+    print(f"\nLearning Modules - {enrollment.course.name}")
+    if not enrollment.course.modules:
+        print("No learning modules available.")
+    for module_id,module in enrollment.course.modules.items():
+        status = "Completed" if module_id in enrollment.completed_modules else "Pending"
+        print(f"{module_id}: {module['title']} [{status}]")
+        print(module["content"])
+
 def view_courses(lms):
     """Display all available courses and instructors"""
     print("\nAvailable Courses")
@@ -40,8 +65,8 @@ def view_users(lms):
         print(f'{instructor.instructor_id}: {instructor.name}')
 
 def view_roster(lms):
-    """Display the roster of a course"""
-    lms.get_course(input("Course ID: ")).view_roster()
+    """Display the roster of a course to its assigned instructor"""
+    owned_course(lms).view_roster()
 
 def view_student_courses(lms):
     """Display all courses enrolled by a student"""
