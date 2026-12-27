@@ -1,4 +1,4 @@
-from validation import validate_id,validate_text,check_duplicate,get_record,LMS_Error
+from validation import validate_id,validate_text,validate_marks,check_duplicate,get_record,LMS_Error
 
 class Course:
     """Represent a course owned by an instructor"""
@@ -29,6 +29,20 @@ class Course:
     def get_module(self,module_id):
         """Return the specified learning module"""
         return get_record(self.modules,module_id,"Learning module")
+
+    def add_assignment(self,assignment_id,title,description,max_marks):
+        """Add an assignment with valid maximum marks."""
+        assignment_id = validate_id(assignment_id)
+        check_duplicate(self.assignments,assignment_id,"Assignment")
+        self.assignments[assignment_id] = {
+            "title":validate_text(title,"Assignment title"),
+            "description":validate_text(description,"Assignment description"),
+            "max_marks":validate_marks(max_marks,1,100,"Maximum marks")}
+
+    def get_assignment(self,assignment_id):
+        """Return the specified assignment."""
+        return get_record(self.assignments,assignment_id,"Assignment")
+
 
     def view_roster(self):
         """Print all students enrolled in this course"""

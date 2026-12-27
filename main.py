@@ -48,6 +48,13 @@ def complete_module(lms):
     student_enrollment(lms).complete_module(input("Module ID: "))
     print("Learning module completed successfully")
 
+def add_assignment(lms):
+    """Allow the assigned instructor to create an assignment."""
+    course = owned_course(lms)
+    course.add_assignment(input("Assignment ID: "),input("Assignment title: "),
+                          input("Description: "),input("Maximum marks (1-100): "))
+    print("Assignment created successfully.")
+
 def view_courses(lms):
     """Display all available courses and instructors"""
     print("\nAvailable Courses")

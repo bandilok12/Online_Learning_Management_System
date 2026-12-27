@@ -21,6 +21,18 @@ def validate_id(value):
         raise ValueError("ID must contain atleast one letter or number")
     return value
 
+def validate_marks(value,minimum,maximum,field):
+    """Convert a value to whole-number marks and validate its range"""
+    if isinstance(value,bool) or not isinstance(value,(int,str)):
+        raise LMS_Error(f'{field} must be a whole number')
+    try:
+        marks = int(value)
+    except ValueError:
+        raise LMS_Error(f'{field} must be a whole number') from None
+    if not minimum <= marks <= maximum:
+        raise LMS_Error(f'{field} must be between {minimum} and {maximum}')
+    return marks
+
 def get_record(records,record_id,record_type):
     """Find a record by ID or raise a readable exception"""
     record_id = validate_id(record_id)
