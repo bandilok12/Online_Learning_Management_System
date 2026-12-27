@@ -43,6 +43,11 @@ def view_modules(lms):
         print(f"{module_id}: {module['title']} [{status}]")
         print(module["content"])
 
+def complete_module(lms):
+    """Mark a learning module complete for the enrolled student"""
+    student_enrollment(lms).complete_module(input("Module ID: "))
+    print("Learning module completed successfully")
+
 def view_courses(lms):
     """Display all available courses and instructors"""
     print("\nAvailable Courses")
