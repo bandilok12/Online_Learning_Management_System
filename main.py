@@ -49,14 +49,31 @@ def complete_module(lms):
     print("Learning module completed successfully")
 
 def add_assignment(lms):
-    """Allow the assigned instructor to create an assignment."""
+    """Allow the assigned instructor to create an assignment"""
     course = owned_course(lms)
     course.add_assignment(input("Assignment ID: "),input("Assignment title: "),
                           input("Description: "),input("Maximum marks (1-100): "))
     print("Assignment created successfully")
 
+def view_assignments(lms):
+    """Display assignment descriptions and the student's submission status"""
+    enrollment = student_enrollment(lms)
+    print(f"\nAssignments - {enrollment.course.name}")
+    if not enrollment.course.assignments:
+        print("No assignments available")
+    for assignment_id,assignment in enrollment.course.assignments.items():
+        print(f"{assignment_id}: {assignment['title']} ({assignment['max_marks']} marks)")
+        print(assignment['description'])
+        submission = enrollment.submissions.get(assignment_id)
+        if submission is None:
+            print("Status: Not submitted")
+        elif submission['score'] is None:
+            print("Status: Submitted, awaiting grading")
+        else:
+            print(f"Status: Graded | Score: {submission['score']}/{assignment['max_marks']}")
+
 def submit_assignment(lms):
-    """Save an answer submitted by an enrolled student."""
+    """Save an answer submitted by an enrolled student"""
     enrollment = student_enrollment(lms)
     enrollment.submit_assignment(input("Assignment ID: "),input("Your answer: "))
     print("Assignment submitted successfully")
