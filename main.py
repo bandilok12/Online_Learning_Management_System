@@ -78,6 +78,17 @@ def submit_assignment(lms):
     enrollment.submit_assignment(input("Assignment ID: "),input("Your answer: "))
     print("Assignment submitted successfully")
 
+def grade_assignment(lms):
+    """Show a submission to its instructor and record the score"""
+    instructor_id = input("Instructor ID: ")
+    course_id = input("Course ID: ")
+    student_id = input("Student ID: ")
+    assignment_id = input("Assignment ID: ")
+    submission = lms.get_submission(instructor_id,student_id,course_id,assignment_id)
+    print(f"Student answer: {submission['answer']}")
+    lms.grade_assignment(instructor_id,student_id,course_id,assignment_id,input("Score: "))
+    print("Score recorded successfully")
+
 def view_courses(lms):
     """Display all available courses and instructors"""
     print("\nAvailable Courses")

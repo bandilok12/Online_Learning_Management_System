@@ -26,3 +26,15 @@ class Enrollment:
             raise LMS_Error("Assignment already submitted")
         self.submissions[assignment_id] = {
             "answer":validate_text(answer,"Answer"),"score":None}
+
+    def grade_assignment(self,assignment_id,score):
+        """Store or update a numeric score for a submitted assignment"""
+        assignment_id = validate_id(assignment_id)
+        assignment = self.course.get_assignment(assignment_id)
+        if assignment_id not in self.submissions:
+            raise LMS_Error("Student has not submitted this assignment")
+        try:
+            score = int(score)
+        except (TypeError,ValueError):
+            raise LMS_Error("Score must be a whole number") from None
+        self.submissions[assignment_id]["score"] = score
