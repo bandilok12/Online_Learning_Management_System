@@ -1,4 +1,4 @@
-from validation import validate_id,validate_text,LMS_Error
+from validation import validate_id,validate_text,validate_marks,LMS_Error
 
 class Enrollment:
     """Represent one student enrolled in one course"""
@@ -17,3 +17,12 @@ class Enrollment:
         if module_id in self.completed_modules:
             raise LMS_Error("Learning module is already completed")
         self.completed_modules.add(module_id)
+
+    def submit_assignment(self,assignment_id,answer):
+        """Record a student's answer for an existing assignment"""
+        assignment_id = validate_id(assignment_id)
+        self.course.get_assignment(assignment_id)
+        if assignment_id in self.submissions:
+            raise LMS_Error("Assignment already submitted")
+        self.submissions[assignment_id] = {
+            "answer":validate_text(answer,"Answer"),"score":None}

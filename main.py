@@ -37,7 +37,7 @@ def view_modules(lms):
     enrollment = student_enrollment(lms)
     print(f"\nLearning Modules - {enrollment.course.name}")
     if not enrollment.course.modules:
-        print("No learning modules available.")
+        print("No learning modules available")
     for module_id,module in enrollment.course.modules.items():
         status = "Completed" if module_id in enrollment.completed_modules else "Pending"
         print(f"{module_id}: {module['title']} [{status}]")
@@ -53,7 +53,13 @@ def add_assignment(lms):
     course = owned_course(lms)
     course.add_assignment(input("Assignment ID: "),input("Assignment title: "),
                           input("Description: "),input("Maximum marks (1-100): "))
-    print("Assignment created successfully.")
+    print("Assignment created successfully")
+
+def submit_assignment(lms):
+    """Save an answer submitted by an enrolled student."""
+    enrollment = student_enrollment(lms)
+    enrollment.submit_assignment(input("Assignment ID: "),input("Your answer: "))
+    print("Assignment submitted successfully")
 
 def view_courses(lms):
     """Display all available courses and instructors"""
@@ -91,7 +97,7 @@ def view_student_courses(lms):
 
         
 def main():
-    """Provide an executable entry point while LMS features are developed."""
-    print("Online Learning Management System - development in progress.")
+    """Provide an executable entry point while LMS features are developed"""
+    print("Online Learning Management System - development in progress")
 
 main()
