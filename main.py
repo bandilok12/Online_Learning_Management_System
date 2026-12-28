@@ -93,6 +93,7 @@ def view_progress(lms):
     """Display completion percentage for a student"""
     enrollment = student_enrollment(lms)
     print(f'Completion percentage: {enrollment.get_progress():.2f}%')
+    print(f"Score percentage: {enrollment.get_score_percentage():.2f}%")
 
 def view_courses(lms):
     """Display all available courses and instructors"""

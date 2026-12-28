@@ -47,3 +47,11 @@ class Enrollment:
             return 0.0
         completed = len(self.completed_modules) + self.get_graded_count()
         return (completed / total)* 100
+
+    def get_score_percentage(self):
+        """Calculate total awarded marks as a percentage of all possible marks"""
+        total_marks = sum(item['max_marks'] for item in self.course.assignments.values())
+        if total_marks == 0:
+            return 0.0
+        scored_marks = sum(item['score'] for item in self.submissions.values() if item['score'] is not None)
+        return (scored_marks / total_marks)*100
