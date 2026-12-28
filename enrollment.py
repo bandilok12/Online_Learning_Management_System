@@ -35,3 +35,15 @@ class Enrollment:
             raise LMS_Error("Student has not submitted this assignment")
         score = validate_marks(score,0,assignment['max_marks'],"Score")
         self.submissions[assignment_id]["score"] = score
+
+    def get_graded_count(self):
+        """Count graded submissions,including assignments scored zero"""
+        return sum(1 for submission in self.submissions.values() if submission['score'] is not None)
+
+    def get_progress(self):
+        """Calculate completion percentage across modules and graded assignments"""
+        total = len(self.course.modules) + len(self.course.assignments)
+        if total == 0:
+            return 0.0
+        completed = len(self.completed_modules) + self.get_graded_count()
+        return (completed / total)* 100

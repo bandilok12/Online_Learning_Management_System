@@ -89,6 +89,11 @@ def grade_assignment(lms):
     lms.grade_assignment(instructor_id,student_id,course_id,assignment_id,input("Score: "))
     print("Score recorded successfully")
 
+def view_progress(lms):
+    """Display completion percentage for a student"""
+    enrollment = student_enrollment(lms)
+    print(f'Completion percentage: {enrollment.get_progress():.2f}%')
+
 def view_courses(lms):
     """Display all available courses and instructors"""
     print("\nAvailable Courses")
