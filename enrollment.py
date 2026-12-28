@@ -33,8 +33,5 @@ class Enrollment:
         assignment = self.course.get_assignment(assignment_id)
         if assignment_id not in self.submissions:
             raise LMS_Error("Student has not submitted this assignment")
-        try:
-            score = int(score)
-        except (TypeError,ValueError):
-            raise LMS_Error("Score must be a whole number") from None
+        score = validate_marks(score,0,assignment['max_marks'],"Score")
         self.submissions[assignment_id]["score"] = score

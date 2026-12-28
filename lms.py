@@ -66,13 +66,13 @@ class LearningManagementSystem:
 
     def grade_assignment(self,instructor_id,student_id,course_id,assignment_id,score):
         """Allow an instructor to record a submitted assignment's marks"""
-        self.get_course(course_id)
+        self.get_instructor_course(instructor_id,course_id)
         enrollment = self.get_enrollment(student_id,course_id)
         enrollment.grade_assignment(assignment_id,score)
 
     def get_submission(self,instructor_id,student_id,course_id,assignment_id):
         """Return a student's submission to an instructor"""
-        course = self.get_course(course_id)
+        course = self.get_instructor_course(instructor_id,course_id)
         assignment_id = validate_id(assignment_id)
         course.get_assignment(assignment_id)
         enrollment = self.get_enrollment(student_id,course_id)
