@@ -22,6 +22,10 @@ class User:
         """Return the common user type"""
         return "User"
 
+    def to_dict(self):
+        """Convert common user attributes into a dictionary"""
+        return {"user_id":self.user_id,"name":self.name}
+
 
 class Student(User):
     """Represent a user who enrolls in courses"""
@@ -48,6 +52,14 @@ class Student(User):
         """Return the student's enrollment for a course"""
         return get_record(self.enrollments,course_id,"Enrollment")
 
+    def to_dict(self):
+        """Convert student details and nested enrollments into a dictionary"""
+        results = super().to_dict()
+        results["enrollments"] = {
+            course_id:enrollment.to_dict()
+            for course_id,enrollment in self.enrollments.items()}
+        return results
+
 
 class Instructor(User):
     """Represent a user who manages courses"""
@@ -72,3 +84,7 @@ class Instructor(User):
     def get_course(self,course_id):
         """Course owned by the instructor"""
         return get_record(self.courses,course_id,"Instructor's course")
+
+    def to_dict(self):
+        """Convert instructor details into a dictionary"""
+        return super().to_dict()

@@ -31,7 +31,7 @@ class Course:
         return get_record(self.modules,module_id,"Learning module")
 
     def add_assignment(self,assignment_id,title,description,max_marks):
-        """Add an assignment with valid maximum marks."""
+        """Add an assignment with valid maximum marks"""
         assignment_id = validate_id(assignment_id)
         check_duplicate(self.assignments,assignment_id,"Assignment")
         self.assignments[assignment_id] = {
@@ -51,3 +51,9 @@ class Course:
             print("No students enrolled")
         for enrollment in self.students.values():
             print(f'{enrollment.student.student_id}: {enrollment.student.name}')
+
+    def to_dict(self):
+        """Convert course data to a dictionary for TXT file storage"""
+        return {"course_id":self.course_id,"name":self.name,
+                "instructor_id":self.instructor.instructor_id,
+                "modules":self.modules,"assignments":self.assignments}

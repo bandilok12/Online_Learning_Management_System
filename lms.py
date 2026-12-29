@@ -79,3 +79,18 @@ class LearningManagementSystem:
         if assignment_id not in enrollment.submissions:
             raise LMS_Error("Student has not submitted this assignment")
         return enrollment.submissions[assignment_id]
+
+    def to_dict(self):
+        """Convert all linked objects into a nested dictionary"""
+        results = {
+            "name":self.name,
+            "students":{},
+            "instructors":{},
+            "courses":{}}
+        for student_id,student in self.students.items():
+            results["students"][student_id] = student.to_dict()
+        for instructor_id,instructor in self.instructors.items():
+            results["instructors"][instructor_id] = instructor.to_dict()
+        for course_id,course in self.courses.items():
+            results["courses"][course_id] = course.to_dict()
+        return results

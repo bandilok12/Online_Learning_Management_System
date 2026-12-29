@@ -72,3 +72,8 @@ class Enrollment:
         print(f"Score percentage: {self.get_score_percentage():.2f}%")
         status = "Eligible" if self.is_certificate_eligible() else "Not eligible"
         print(f"Certificate: {status}")
+
+    def to_dict(self):
+        """Convert the enrollment to JSON-compatible data"""
+        return {"completed_modules":sorted(self.completed_modules),
+                "submissions":self.submissions}
