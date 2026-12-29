@@ -1,3 +1,5 @@
+from enrollment import Enrollment
+
 def register_student(lms):
     """Read student details and register the student"""
     lms.register_student(input("Student ID: "),input("Student name: "))
@@ -90,10 +92,16 @@ def grade_assignment(lms):
     print("Score recorded successfully")
 
 def view_progress(lms):
-    """Display completion percentage for a student"""
+    """Display completion percentage,score and certificate eligibility"""
+    student_enrollment(lms).view_progress()
+
+def view_certificate(lms):
+    """Display the certificate eligibility result and qualifying criteria"""
     enrollment = student_enrollment(lms)
-    print(f'Completion percentage: {enrollment.get_progress():.2f}%')
-    print(f"Score percentage: {enrollment.get_score_percentage():.2f}%")
+    print(f"Certificate requires all modules and assignments completed,and "
+          f"{Enrollment.pass_percentage}% or higher assignment marks")
+    print("A course must contain at least one module and one assignment")
+    enrollment.view_progress()
 
 def view_courses(lms):
     """Display all available courses and instructors"""

@@ -3,6 +3,8 @@ from validation import validate_id,validate_text,validate_marks,LMS_Error
 class Enrollment:
     """Represent one student enrolled in one course"""
 
+    pass_percentage = 70
+
     def __init__(self,student,course):
         """Link a student to a course and initialize their learning record"""
         self.student = student
@@ -55,3 +57,18 @@ class Enrollment:
             return 0.0
         scored_marks = sum(item['score'] for item in self.submissions.values() if item['score'] is not None)
         return (scored_marks / total_marks)*100
+
+    def is_certificate_eligible(self):
+        """Check whether all learning items are complete and passing marks earned"""
+        return (bool(self.course.modules) and bool(self.course.assignments) and self.get_progress() == 100 and self.get_score_percentage() >= self.pass_percentage)
+
+    def view_progress(self):
+        """Display learning progress,scores and certificate eligibility"""
+        print(f"\nStudent: {self.student.name} ({self.student.student_id})")
+        print(f"Course: {self.course.name} ({self.course.course_id})")
+        print(f"Modules completed: {len(self.completed_modules)}/{len(self.course.modules)}")
+        print(f"Assignments graded: {self.get_graded_count()}/{len(self.course.assignments)}")
+        print(f"Completion percentage: {self.get_progress():.2f}%")
+        print(f"Score percentage: {self.get_score_percentage():.2f}%")
+        status = "Eligible" if self.is_certificate_eligible() else "Not eligible"
+        print(f"Certificate: {status}")
