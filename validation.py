@@ -9,7 +9,7 @@ class Storage_Error(Exception):
 def validate_text(value,field):
     """Return non-empty text after removing extra spaces"""
     if not isinstance(value,str) or not value.strip():
-        raise ValueError(f'{field} cannot be empty.')
+        raise ValueError(f'{field} cannot be empty')
     return value.strip()
 
 def validate_id(value):
