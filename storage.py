@@ -17,3 +17,17 @@ def save_data(lms,file_path=data_file):
         os.replace(temporary_file,file_path)
     except OSError as error:
         raise Storage_Error(f"Could not save data: {error}") from error
+
+def load_data(file_path=data_file):
+    """Read stored data; start empty only if the file does not exist."""
+    try:
+        with open(file_path,encoding="utf-8") as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        return LearningManagementSystem("Online Learning Management System")
+    except (OSError,UnicodeError,ValueError) as error:
+        raise Storage_Error(f"Could not read data: {error}") from error
+    try:
+        return restore_data(data)
+    except (KeyError,TypeError,AttributeError,ValueError,LMS_Error) as error:
+        raise Storage_Error(f"Invalid stored data: {error}") from error
