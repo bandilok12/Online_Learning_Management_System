@@ -1,4 +1,6 @@
 from enrollment import Enrollment
+from storage import load_data,save_data
+from validation import LMS_Error,Storage_Error
 
 def register_student(lms):
     """Read student details and register the student"""
@@ -137,9 +139,49 @@ def view_student_courses(lms):
     for enrollment in student.enrollments.values():
         print(f'{enrollment.course.course_id}: {enrollment.course.name}')
 
-        
+MENU = {
+    "1":("Student Registration",register_student,True),
+    "2":("Instructor Registration",register_instructor,True),
+    "3":("Course Creation",create_course,True),
+    "4":("Course Enrollment",enroll_student,True),
+    "5":("Add Learning Module",add_module,True),
+    "6":("View Learning Modules",view_modules,False),
+    "7":("Complete Learning Module",complete_module,True),
+    "8":("Create Assignment",add_assignment,True),
+    "9":("View Assignments and Scores",view_assignments,False),
+    "10":("Submit Assignment",submit_assignment,True),
+    "11":("Score Management",grade_assignment,True),
+    "12":("Course Progress and Completion Percentage",view_progress,False),
+    "13":("Certificate Eligibility",view_certificate,False),
+    "14":("View Available Courses",view_courses,False),
+    "15":("View Registered Users",view_users,False),
+    "16":("View Course Student Roster",view_roster,False),
+    "17":("View Student's Enrolled Courses",view_student_courses,False)}
+
 def main():
-    """Provide an executable entry point while LMS features are developed"""
-    print("Online Learning Management System - development in progress")
+    """Load the saved LMS and run the interactive menu"""
+    lms = load_data()
+    print(f"----> Welcome to {lms.name} ---->")
+    while True:
+        print("\n---------- LMS MENU ----------")
+        for choice, operation in MENU.items():
+            print(f"{choice}. {operation[0]}")
+        print("0. Exit")
+        try:
+            choice = input("Enter your choice: ").strip()
+            if choice == "0":
+                print("Thank you for using LMS")
+                break
+            if choice not in MENU:
+                raise LMS_Error("Invalid menu choice. Please try again.")
+            label, operation, changes_data = MENU[choice]
+            print(f"\n--- {label} ---")
+            operation(lms)
+            if changes_data:
+                save_data(lms)
+                print("Results stored successfully")
+        except LMS_Error as error:
+            print("Error:", error)
 
 main()
+
